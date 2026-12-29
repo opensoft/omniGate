@@ -47,9 +47,13 @@ its first step and refuses one that it did not approve.
 
 ## What each client manages
 
-Every client installs omniGate for itself and manages its own install directory. Its machine
-names, addresses, limits, connections and keys stay there. They never belong in this repository or
-in any other public one.
+Every client installs omniGate for itself. The installer and its templates are part of
+[omniGate-code](https://github.com/opensoft/omniGate-code), so each release comes with a matching
+installer that anyone can use.
+
+Each client keeps its own values in a private install repository that it manages: machine names,
+addresses, limits and connections. Keys stay in the client's key store. None of these belong in
+this repository or in any other public one.
 
 ## Rules still to write
 
