@@ -9,6 +9,9 @@ Scaffolded from [opensoft/openRepoShape](https://github.com/opensoft/openRepoSha
 at `472b3914883bd11bbff3a3ff3efa3125e36191e8`. Elected by Brett Heap on 2026-12-29, against
 `openxFactory docs/project-repo-schema.md`.
 
+omniGate decides which worker and machine run an approved job. The [roadmap](ROADMAP.md)
+says what comes first and what follows.
+
 ## Get started
 
 ```sh
