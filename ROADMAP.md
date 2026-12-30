@@ -3,7 +3,8 @@
 Status: draft
 
 **omniGate** picks the machine for each job and shows how the job went. The program on that
-machine, omniManager, picks the agent. This page is a plan. It approves nothing, and the omniGate service is not built yet.
+machine, omniManager, picks the agent. This page is a plan. It approves nothing. The first version of the service is built and merged.
+It accepts standalone tests only and can't start real work.
 
 omniGate comes with **omniWorker**, an agent that lasts between jobs. You can bring your own
 agents, use omniWorkers or mix both.
@@ -37,6 +38,26 @@ It is done when these pass:
 | 6. Private repositories | They move over one at a time | Each is steady before the next moves |
 | 7. Harder jobs | Jobs that need keys, then Windows jobs | Each kind has its own isolation and tests |
 | 8. Public repositories | Contributions from forks run on the client's own machines | One virtual machine per job passes its isolation tests |
+
+### Where the work stands
+
+As of December 30, 2026:
+
+| Stage | State |
+| --- | --- |
+| 1. Ring rules | Merged in [omniGate-code](https://github.com/opensoft/omniGate-code/pull/1). Its release, 0.0.1, is prepared in a [draft](https://github.com/opensoft/omniGate-code/pull/4) and not cut yet. |
+| 2. MVP | Merged in [omniGate-code](https://github.com/opensoft/omniGate-code/pull/3) and recorded in [omniGate](https://github.com/opensoft/omniGate/pull/9). The tests above pass, and so do the checks on GitHub that run them. It is a milestone and not a numbered release. |
+| 3 to 8 | Not started |
+
+Still open for stage 2:
+
+- The code scanner fails the merged code on five security points. The
+  [review record](https://github.com/opensoft/omniGate-spec/blob/main/openspec/changes/add-standalone-service/review/code-review.md)
+  explains each one as no fault.
+- Three reviewers read the code. Nobody but the author has read the last ten corrections.
+- The same record lists seven questions for the owner before any real use.
+- The tests of the service are not offered to openXfactory yet, as a first draft of the service
+  cases on the shared minimum test list.
 
 ## Parts by version
 
