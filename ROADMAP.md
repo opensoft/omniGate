@@ -64,7 +64,12 @@ The four boxes at v0.0.8 are the built-in services of the stage
 | v0.4 | A. Lists and B. Three harnesses, of [agents, harnesses and models](#agents-harnesses-and-models) |
 | v0.5 | C. Results and D. Picking |
 | v0.6 | E. omniWorkers |
-| v0.7 to v1.0 | Proposed only |
+| v0.7 | Proposed: stronger isolation |
+| v0.8 | Proposed: governed hosts |
+| v0.9 | Proposed: inside the Foundry, with the shared formats and stand-ins |
+| v0.10 | Proposed: other kinds of factory |
+| v0.11 | Proposed: operator views, backup and standby |
+| v1.0 | Proposed: frozen formats |
 
 ```mermaid
 flowchart TB
@@ -85,7 +90,7 @@ flowchart TB
     b2["GitHub App and job check<br/>v0.0.5"]:::v5
     b3["Private repositories<br/>v0.0.6"]:::v6
     b4["Fork contributions<br/>v0.1.0"]:::v9
-    b5["Foundry selects omniGate<br/>v0.7"]:::w7
+    b5["Foundry selects omniGate<br/>v0.9"]:::w8
   end
   subgraph C["Reaching machines"]
     direction LR
@@ -96,7 +101,7 @@ flowchart TB
     c4["One-job runner<br/>v0.0.5"]:::v5
     c5["Windows machines<br/>v0.0.9"]:::v8b
     c6["Virtual machine per job<br/>v0.1.0"]:::v9
-    c7["Stronger isolation, governed hosts<br/>v0.5 to v0.6"]:::w5
+    c7["Stronger isolation, governed hosts<br/>v0.7 to v0.8"]:::w7
   end
   subgraph D["Kinds of work"]
     direction LR
@@ -108,14 +113,14 @@ flowchart TB
     d7["Results page, picking in steps<br/>v0.5"]:::w5
     d8["omniWorkers: coder, reviewer, tester,<br/>several copies on a node<br/>v0.6"]:::w5
     d9["What a copy learned<br/>later, maybe only with a factory"]:::w10
-    d4["Other kinds of factory<br/>v0.8"]:::w7
+    d4["Other kinds of factory<br/>v0.10"]:::w9
   end
   subgraph E["Installing and running"]
     direction LR
     e1["Installer, upgrade, rollback<br/>v0.0.3"]:::v3
     e2["Container image<br/>v0.0.3"]:::v3
     e5["Own list of agent IDs and records<br/>v0.0.8"]:::v8
-    e3["Operator views, backup, standby<br/>v0.9"]:::w9
+    e3["Operator views, backup, standby<br/>v0.11"]:::w95
     e4["Frozen formats<br/>v1.0"]:::w10
   end
   subgraph F["Proving it"]
@@ -126,7 +131,7 @@ flowchart TB
     f4["Sandbox tests<br/>v0.0.3"]:::v3
     f5["Integration tests<br/>v0.0.4"]:::v4
     f6["Factory builds omniGate<br/>v0.2"]:::w2
-    f7["Shared formats and stand-ins<br/>v0.7"]:::w7
+    f7["Shared formats and stand-ins<br/>v0.9"]:::w8
   end
   A ~~~ B ~~~ C ~~~ D ~~~ E ~~~ F
 
@@ -144,7 +149,9 @@ flowchart TB
   classDef w3 fill:#378950,stroke:#1a4226,color:#ffffff
   classDef w5 fill:#2D7443,stroke:#153820,color:#ffffff
   classDef w7 fill:#256238,stroke:#112e1a,color:#ffffff
+  classDef w8 fill:#215934,stroke:#102a18,color:#ffffff
   classDef w9 fill:#1E5230,stroke:#0e2616,color:#ffffff
+  classDef w95 fill:#1A492A,stroke:#0c2113,color:#ffffff
   classDef w10 fill:#164025,stroke:#0a1d11,color:#ffffff
   classDef proposed stroke-dasharray:5 4,stroke-width:2px
   class a6,a7,b5,c2,c3,c7,d4,d9,e2,e3,e4,f3,f4,f5,f7 proposed
