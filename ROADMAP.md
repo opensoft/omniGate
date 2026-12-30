@@ -40,7 +40,7 @@ It is done when these pass:
 
 ## Parts by version
 
-Each box is one part of omniGate. Each column is one group of parts and reads from the earliest
+Each box is one part of omniGate. The six groups stand in two rows. Each group is a column that reads from the earliest
 version at the top to the latest at the bottom. The color shows the version in which it arrives: red is the
 earliest, then yellow, then green, and the darkest green is the latest. A dashed border means
 that the part or its version is proposed and not agreed yet.
@@ -73,74 +73,84 @@ The four boxes at v0.0.8 are the built-in services of the stage
 | v1.0 | Proposed: frozen formats |
 
 ```mermaid
-flowchart LR
-  subgraph A["Deciding"]
-    direction TB
-    a1["Ring rules<br/>v0.0.1"]:::v1
-    a2["Admission and refusals<br/>v0.0.2"]:::v2
-    a3["Placement on one omniNode<br/>v0.0.2"]:::v2
-    a4["Permits<br/>v0.0.2"]:::v2
-    a5["Records and recovery<br/>v0.0.2"]:::v2
-    a7["Check of the omniManager's choice<br/>v0.0.2"]:::v2
-    a8["Own rules for who may submit a job<br/>v0.0.8"]:::v8
-    a6["Urgency, limits, data location<br/>v0.3"]:::w3
-    a1 ~~~ a2 ~~~ a3 ~~~ a4 ~~~ a5 ~~~ a7 ~~~ a8 ~~~ a6
+flowchart TB
+  subgraph R1[" "]
+    direction LR
+    subgraph A["Deciding"]
+      direction TB
+      a1["Ring rules<br/>v0.0.1"]:::v1
+      a2["Admission and refusals<br/>v0.0.2"]:::v2
+      a3["Placement on one omniNode<br/>v0.0.2"]:::v2
+      a4["Permits<br/>v0.0.2"]:::v2
+      a5["Records and recovery<br/>v0.0.2"]:::v2
+      a7["Check of the omniManager's choice<br/>v0.0.2"]:::v2
+      a8["Own rules for who may submit a job<br/>v0.0.8"]:::v8
+      a6["Urgency, limits, data location<br/>v0.3"]:::w3
+      a1 ~~~ a2 ~~~ a3 ~~~ a4 ~~~ a5 ~~~ a7 ~~~ a8 ~~~ a6
+    end
+    subgraph B["Ways in"]
+      direction TB
+      b1["Caller, host, operator, decision<br/>v0.0.2"]:::v2
+      b2["GitHub App and job check<br/>v0.0.5"]:::v5
+      b3["Private repositories<br/>v0.0.6"]:::v6
+      b4["Fork contributions<br/>v0.1.0"]:::v9
+      b5["Foundry selects omniGate<br/>v0.9"]:::w8
+      b1 ~~~ b2 ~~~ b3 ~~~ b4 ~~~ b5
+    end
+    subgraph C["Reaching machines"]
+      direction TB
+      c1["Stand-in launchers<br/>v0.0.2"]:::v2
+      c2["Real launcher<br/>v0.0.4"]:::v4
+      c3["omniManager on each omniNode:<br/>picks the omniWorker, applies the safety limits<br/>v0.0.4"]:::v4
+      c4["One-job runner<br/>v0.0.5"]:::v5
+      c8["Owner joins and removes an omniNode<br/>v0.0.8"]:::v8
+      c5["Windows machines<br/>v0.0.9"]:::v8b
+      c6["Virtual machine per job<br/>v0.1.0"]:::v9
+      c7["Stronger isolation, governed hosts<br/>v0.7 to v0.8"]:::w7
+      c1 ~~~ c2 ~~~ c3 ~~~ c4 ~~~ c8 ~~~ c5 ~~~ c6 ~~~ c7
+    end
+    A ~~~ B ~~~ C
   end
-  subgraph B["Ways in"]
-    direction TB
-    b1["Caller, host, operator, decision<br/>v0.0.2"]:::v2
-    b2["GitHub App and job check<br/>v0.0.5"]:::v5
-    b3["Private repositories<br/>v0.0.6"]:::v6
-    b4["Fork contributions<br/>v0.1.0"]:::v9
-    b5["Foundry selects omniGate<br/>v0.9"]:::w8
-    b1 ~~~ b2 ~~~ b3 ~~~ b4 ~~~ b5
+  subgraph R2[" "]
+    direction LR
+    subgraph D["Kinds of work"]
+      direction TB
+      d1["Fixed command<br/>v0.0.2"]:::v2
+      d2["Jobs that need keys<br/>v0.0.7"]:::v7
+      d5["Own key store<br/>v0.0.8"]:::v8
+      d3["Lists of agents, harnesses and models<br/>v0.4"]:::w3
+      d6["Harnesses: openBot, safeBot, dangerBot,<br/>Claude Code, Codex, Qwen Code<br/>v0.4"]:::w3
+      d7["Results page, picking in steps<br/>v0.5"]:::w5
+      d8["omniWorkers: coder, reviewer, tester,<br/>several copies on a node<br/>v0.6"]:::w5
+      d4["Other kinds of factory<br/>v0.10"]:::w9
+      d9["What a copy learned<br/>later, maybe only with a factory"]:::w10
+      d1 ~~~ d2 ~~~ d5 ~~~ d3 ~~~ d6 ~~~ d7 ~~~ d8 ~~~ d4 ~~~ d9
+    end
+    subgraph E["Installing and running"]
+      direction TB
+      e1["Installer, upgrade, rollback<br/>v0.0.3"]:::v3
+      e2["Container image<br/>v0.0.3"]:::v3
+      e5["Own list of agent IDs and records<br/>v0.0.8"]:::v8
+      e3["Operator views, backup, standby<br/>v0.11"]:::w95
+      e4["Frozen formats<br/>v1.0"]:::w10
+      e1 ~~~ e2 ~~~ e5 ~~~ e3 ~~~ e4
+    end
+    subgraph F["Proving it"]
+      direction TB
+      f1["Ring rule tests<br/>v0.0.1"]:::v1
+      f2["Test kit and stand-ins<br/>v0.0.2"]:::v2
+      f3["QA plugin, local preview<br/>v0.0.2"]:::v2
+      f4["Sandbox tests<br/>v0.0.3"]:::v3
+      f5["Integration tests<br/>v0.0.4"]:::v4
+      f6["Factory builds omniGate<br/>v0.2"]:::w2
+      f7["Shared formats and stand-ins<br/>v0.9"]:::w8
+      f1 ~~~ f2 ~~~ f3 ~~~ f4 ~~~ f5 ~~~ f6 ~~~ f7
+    end
+    D ~~~ E ~~~ F
   end
-  subgraph C["Reaching machines"]
-    direction TB
-    c1["Stand-in launchers<br/>v0.0.2"]:::v2
-    c2["Real launcher<br/>v0.0.4"]:::v4
-    c3["omniManager on each omniNode:<br/>picks the omniWorker, applies the safety limits<br/>v0.0.4"]:::v4
-    c4["One-job runner<br/>v0.0.5"]:::v5
-    c8["Owner joins and removes an omniNode<br/>v0.0.8"]:::v8
-    c5["Windows machines<br/>v0.0.9"]:::v8b
-    c6["Virtual machine per job<br/>v0.1.0"]:::v9
-    c7["Stronger isolation, governed hosts<br/>v0.7 to v0.8"]:::w7
-    c1 ~~~ c2 ~~~ c3 ~~~ c4 ~~~ c8 ~~~ c5 ~~~ c6 ~~~ c7
-  end
-  subgraph D["Kinds of work"]
-    direction TB
-    d1["Fixed command<br/>v0.0.2"]:::v2
-    d2["Jobs that need keys<br/>v0.0.7"]:::v7
-    d5["Own key store<br/>v0.0.8"]:::v8
-    d3["Lists of agents, harnesses and models<br/>v0.4"]:::w3
-    d6["Harnesses: openBot, safeBot, dangerBot,<br/>Claude Code, Codex, Qwen Code<br/>v0.4"]:::w3
-    d7["Results page, picking in steps<br/>v0.5"]:::w5
-    d8["omniWorkers: coder, reviewer, tester,<br/>several copies on a node<br/>v0.6"]:::w5
-    d4["Other kinds of factory<br/>v0.10"]:::w9
-    d9["What a copy learned<br/>later, maybe only with a factory"]:::w10
-    d1 ~~~ d2 ~~~ d5 ~~~ d3 ~~~ d6 ~~~ d7 ~~~ d8 ~~~ d4 ~~~ d9
-  end
-  subgraph E["Installing and running"]
-    direction TB
-    e1["Installer, upgrade, rollback<br/>v0.0.3"]:::v3
-    e2["Container image<br/>v0.0.3"]:::v3
-    e5["Own list of agent IDs and records<br/>v0.0.8"]:::v8
-    e3["Operator views, backup, standby<br/>v0.11"]:::w95
-    e4["Frozen formats<br/>v1.0"]:::w10
-    e1 ~~~ e2 ~~~ e5 ~~~ e3 ~~~ e4
-  end
-  subgraph F["Proving it"]
-    direction TB
-    f1["Ring rule tests<br/>v0.0.1"]:::v1
-    f2["Test kit and stand-ins<br/>v0.0.2"]:::v2
-    f3["QA plugin, local preview<br/>v0.0.2"]:::v2
-    f4["Sandbox tests<br/>v0.0.3"]:::v3
-    f5["Integration tests<br/>v0.0.4"]:::v4
-    f6["Factory builds omniGate<br/>v0.2"]:::w2
-    f7["Shared formats and stand-ins<br/>v0.9"]:::w8
-    f1 ~~~ f2 ~~~ f3 ~~~ f4 ~~~ f5 ~~~ f6 ~~~ f7
-  end
-  A ~~~ B ~~~ C ~~~ D ~~~ E ~~~ F
+  R1 ~~~ R2
+  style R1 fill:none,stroke:none
+  style R2 fill:none,stroke:none
 
   classDef v1 fill:#F28B82,stroke:#7a2e28,color:#1f1f1f
   classDef v2 fill:#F5A46B,stroke:#7a4a22,color:#1f1f1f
