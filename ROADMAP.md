@@ -60,7 +60,11 @@ The four boxes at v0.0.8 are the built-in services of the stage
 | v0.0.9 | 7. Harder jobs: Windows |
 | v0.1.0 | 8. Public repositories |
 | v0.2 | codeXfactory starts to build omniGate |
-| v0.3 to v1.0 | Proposed only. Stages A to E of [agents, harnesses and models](#agents-harnesses-and-models) are proposed for v0.4 to v0.6. |
+| v0.3 | Proposed: the four rules still to write |
+| v0.4 | A. Lists and B. Three harnesses, of [agents, harnesses and models](#agents-harnesses-and-models) |
+| v0.5 | C. Results and D. Picking |
+| v0.6 | E. omniWorkers |
+| v0.7 to v1.0 | Proposed only |
 
 ```mermaid
 flowchart TB
@@ -143,7 +147,7 @@ flowchart TB
   classDef w9 fill:#1E5230,stroke:#0e2616,color:#ffffff
   classDef w10 fill:#164025,stroke:#0a1d11,color:#ffffff
   classDef proposed stroke-dasharray:5 4,stroke-width:2px
-  class a6,a7,b5,c2,c3,c7,d3,d4,d6,d7,d8,d9,e2,e3,e4,f3,f4,f5,f7 proposed
+  class a6,a7,b5,c2,c3,c7,d4,d9,e2,e3,e4,f3,f4,f5,f7 proposed
 ```
 
 ## CI keeps GitHub Actions
@@ -180,7 +184,8 @@ work.
 
 ## Agents, harnesses and models
 
-This part is a proposal. It does not change the first version or stages 0 to 8.
+Stages A to E below have the versions v0.4 to v0.6. This part does not change the first version
+or stages 0 to 8.
 
 omniGate will manage three separate lists:
 
@@ -240,11 +245,11 @@ machine.
 
 | Stage | Result | Finished when |
 | --- | --- | --- |
-| A. Lists | omniGate records agents, harnesses and models separately | Changing an agent's model keeps its ID and history, and an untested pair is refused |
-| B. Three harnesses | Claude Code, Codex and Qwen Code each run a job | The same test job runs in all three, and GLM runs in Claude Code without a change to omniGate's code |
-| C. Results | One page shows time, cost, harness, model, tools used and result | Every job appears once, and prompts and file contents are left out unless someone turns them on |
-| D. Picking | Picking happens in steps, and none asks a person: omniGate picks the omniNode, the omniManager on that node picks the omniWorker, and the omniWorker picks its harness. Under discussion: how this fits the existing rules. | The page gives the reason for each choice, and a job with no match waits |
-| E. omniWorkers | A coder, a reviewer and a tester ship with omniGate | Each passes its own tests, and the reviewer uses a different model from the coder |
+| A. Lists (v0.4) | omniGate records agents, harnesses and models separately | Changing an agent's model keeps its ID and history, and an untested pair is refused |
+| B. Three harnesses (v0.4) | Claude Code, Codex and Qwen Code each run a job | The same test job runs in all three, and GLM runs in Claude Code without a change to omniGate's code |
+| C. Results (v0.5) | One page shows time, cost, harness, model, tools used and result | Every job appears once, and prompts and file contents are left out unless someone turns them on |
+| D. Picking (v0.5) | Picking happens in steps, and none asks a person: omniGate picks the omniNode, the omniManager on that node picks the omniWorker, and the omniWorker picks its harness. Under discussion: how this fits the existing rules. | The page gives the reason for each choice, and a job with no match waits |
+| E. omniWorkers (v0.6) | A coder, a reviewer and a tester ship with omniGate | Each passes its own tests, and the reviewer uses a different model from the coder |
 
 ### Later, maybe only with a factory
 
