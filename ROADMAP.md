@@ -171,7 +171,7 @@ flowchart TB
   classDef w95 fill:#1A492A,stroke:#0c2113,color:#ffffff
   classDef w10 fill:#164025,stroke:#0a1d11,color:#ffffff
   classDef proposed stroke-dasharray:5 4,stroke-width:2px
-  class a6,a7,b5,c2,c3,c7,d4,d9,e2,e3,e4,f3,f4,f5,f7 proposed
+  class a6,b5,c2,c3,c7,d4,d9,e2,e3,e4,f3,f4,f5,f7 proposed
 ```
 
 ## CI keeps GitHub Actions
@@ -196,12 +196,22 @@ this repository or in any other public one.
 
 ## Rules still to write
 
-These affect the format of a job request, so they come before stage 2:
+Four rules are not written yet:
 
 - how urgent a job is
 - limits that are stricter for one kind of factory
 - outside actions that need approval
 - where data may be processed, and special hardware
+
+They no longer come before stage 2. The owner ratified the
+[service change](https://github.com/opensoft/omniGate-spec/pull/3) on December 30, 2026, and it
+answers them for standalone tests only. The first service places jobs in the order it accepted
+them. It reads limits from settings and refuses a setting that would allow more than a shared
+rule. It refuses a request that states an urgency, changes an outside service, or names a data
+location or special hardware. Writing the four rules is proposed for v0.3.
+
+The same change lets omniGate differ from the shared Foundry drafts, for standalone tests only.
+The drafts change before any other mode, so before the real machine of stage 4.
 
 Selecting omniGate inside the Foundry and using it for other kinds of factory continue as separate
 work.
@@ -272,7 +282,7 @@ machine.
 | A. Lists (v0.4) | omniGate records agents, harnesses and models separately | Changing an agent's model keeps its ID and history, and an untested pair is refused |
 | B. Three harnesses (v0.4) | Claude Code, Codex and Qwen Code each run a job | The same test job runs in all three, and GLM runs in Claude Code without a change to omniGate's code |
 | C. Results (v0.5) | One page shows time, cost, harness, model, tools used and result | Every job appears once, and prompts and file contents are left out unless someone turns them on |
-| D. Picking (v0.5) | Picking happens in steps, and none asks a person: omniGate picks the omniNode, the omniManager on that node picks the omniWorker, and the omniWorker picks its harness. Under discussion: how this fits the existing rules. | The page gives the reason for each choice, and a job with no match waits |
+| D. Picking (v0.5) | Picking happens in steps, and none asks a person: omniGate picks the omniNode, the omniManager on that node picks the omniWorker, and the omniWorker picks its harness. The first two steps are ratified for standalone tests: omniGate checks the omniManager's choice before it releases any input. | The page gives the reason for each choice, and a job with no match waits |
 | E. omniWorkers (v0.6) | A coder, a reviewer and a tester ship with omniGate | Each passes its own tests, and the reviewer uses a different model from the coder |
 
 ### Later, maybe only with a factory
