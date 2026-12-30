@@ -2,8 +2,11 @@
 
 Status: draft
 
-**omniGate** decides which worker and machine run an approved job. This page is a plan. It
-approves nothing, and the omniGate service is not built yet.
+**omniGate** picks the machine for each job and shows how the job went. The program on that
+machine, omniManager, picks the agent. This page is a plan. It approves nothing, and the omniGate service is not built yet.
+
+omniGate comes with **omniWorker**, an agent that lasts between jobs. You can bring your own
+agents, use omniWorkers or mix both.
 
 ## First version (MVP)
 
@@ -66,3 +69,112 @@ These affect the format of a job request, so they come before stage 2:
 
 Selecting omniGate inside the Foundry and using it for other kinds of factory continue as separate
 work.
+
+## Agents, harnesses and models
+
+This part is a proposal. It does not change the first version or stages 0 to 8.
+
+omniGate will manage three separate lists:
+
+| List | What it is | Example |
+| --- | --- | --- |
+| **Models** | Do the thinking | GLM, Qwen |
+| **Harnesses** | Run a model and give it tools. Also called executors. | openBot, safeBot, dangerBot, Claude Code, Codex, Qwen Code |
+| **Agents** | Combine a role, skills, permissions and an ID with tested pairs of harness and model | A code reviewer |
+
+An agent keeps its ID and history when its harness or model changes. It uses only pairs that it
+has been tested with.
+
+### The four parts
+
+The product has four parts. All four belong to this product, and none of them needs a factory.
+
+| Part | What it is |
+| --- | --- |
+| **omniGate** | The service. It admits a job and picks the omniNode. |
+| **omniNode** | A machine that runs jobs |
+| **omniManager** | The program on each omniNode. It picks the omniWorker and starts the job. |
+| **omniWorker** | A persistent agent that does the work |
+
+A job takes one path:
+
+omniGate → one omniNode → its omniManager → one omniWorker → one harness
+
+omniGate sends a job to one omniNode only, so that node's omniManager holds the only copy of the
+job. The omniManager decides which omniWorker does it. The omniWorker then uses one of its
+harnesses, such as openBot or Claude Code.
+
+The omniManager applies the safety limits to every harness, whichever one runs. A node can offer
+several to pick from, such as safeBot and dangerBot. A sandbox may come with the harness: safeBot
+has one, and Claude Code has its own.
+
+A factory that uses these parts adapts them and gives its versions its own names. Those names do
+not appear here.
+
+### omniWorker
+
+An omniWorker is a persistent agent. omniGate ships definitions, such as a code reviewer. A
+worker made from a definition has its own ID and history, and omniGate holds that identity.
+Updating a definition does not erase them, and one customer's history never reaches another
+customer.
+
+A worker can be deployed to an omniNode as a copy. A copy is still the same worker and keeps its
+ID. Only a fork gets a new ID. One omniNode can hold several copies of the same worker, and
+another node can hold more. omniGate picks the node and does not name a copy. The omniManager on
+that node picks which copy does the job, or another agent on that node.
+
+Early releases bring nothing back from a copy: no new skills and no new memories.
+
+### Order of work
+
+Each stage needs the one before it. Stage A also needs stage 4 above, the first real job on a real
+machine.
+
+| Stage | Result | Finished when |
+| --- | --- | --- |
+| A. Lists | omniGate records agents, harnesses and models separately | Changing an agent's model keeps its ID and history, and an untested pair is refused |
+| B. Three harnesses | Claude Code, Codex and Qwen Code each run a job | The same test job runs in all three, and GLM runs in Claude Code without a change to omniGate's code |
+| C. Results | One page shows time, cost, harness, model, tools used and result | Every job appears once, and prompts and file contents are left out unless someone turns them on |
+| D. Picking | Picking happens in steps, and none asks a person: omniGate picks the omniNode, the omniManager on that node picks the omniWorker, and the omniWorker picks its harness. Under discussion: how this fits the existing rules. | The page gives the reason for each choice, and a job with no match waits |
+| E. omniWorkers | A coder, a reviewer and a tester ship with omniGate | Each passes its own tests, and the reviewer uses a different model from the coder |
+
+### Later, maybe only with a factory
+
+**What a copy learned.** When a copy returns, it may bring new skills and memories. Rules then
+decide what happens to them: consolidate them into the worker, fork the worker or purge them. In
+this product those rules would be set in omniGate. Whether this comes to omniGate at all, or only
+to a factory's version of it, is not decided. It is not a promised stage.
+
+### With or without a factory
+
+omniGate works without a factory. It always starts each job only once, limits time and spending,
+isolates risky work and can stop a job. A factory can add the approvals, policies, reviews and
+evidence that its field needs. It connects through settings and never needs a changed copy of
+omniGate.
+
+On its own, omniGate keeps each agent's full record. Once a factory is attached, the factory
+holds the agent's official record and omniGate reads it.
+
+Picking the agent does not replace approving the job. A job that a factory must approve still
+needs that approval before omniGate places it.
+
+### Works on its own
+
+This stage makes the product usable with no factory service at all. It adds four simple built-in
+services. They are real parts of the product, not the stand-ins of the first version's tests.
+
+| Built-in service | What it does |
+| --- | --- |
+| Joining a machine | The owner approves a machine once and can remove it at any time |
+| Allowing a job | The owner sets rules for who can submit which jobs |
+| Agent IDs and records | omniGate keeps its own list |
+| Holding keys | Keys stay in the computer's or the customer's own key store |
+
+It is finished when this passes on a clean computer with no factory service: an owner installs
+omniGate, joins a machine, sets a job rule and runs one real job with a key from their own key
+store. A job outside the rule is refused, and a removed machine gets no more jobs.
+
+When a factory is attached, its services replace these four through settings.
+
+Proposed position: after the key jobs of stage 7 and before stage 8, so that it is done before
+the first outside customer tries the product. Until then, stages 4 to 7 use a factory's services.
