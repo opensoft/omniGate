@@ -44,6 +44,9 @@ Each box is one part of omniGate. The color shows the version in which it arrive
 earliest, then yellow, then green, and the darkest green is the latest. A dashed border means
 that the part or its version is proposed and not agreed yet.
 
+The four boxes marked "before v0.1.0" are the built-in services of the stage
+[Works on its own](#works-on-its-own).
+
 | Version | Stage |
 | --- | --- |
 | v0.0.1 | 1. Ring rules |
@@ -54,9 +57,10 @@ that the part or its version is proposed and not agreed yet.
 | v0.0.6 | 6. Private repositories |
 | v0.0.7 | 7. Harder jobs: keys |
 | v0.0.8 | 7. Harder jobs: Windows |
+| Before v0.1.0 | Works on its own. Proposed: after the key jobs. Its number is not agreed. |
 | v0.1.0 | 8. Public repositories |
 | v0.2 | codeXfactory starts to build omniGate |
-| v0.3 to v1.0 | Proposed only |
+| v0.3 to v1.0 | Proposed only. Stages A to E of [agents, harnesses and models](#agents-harnesses-and-models) are proposed for v0.4 to v0.6. |
 
 ```mermaid
 flowchart TB
@@ -64,10 +68,12 @@ flowchart TB
     direction LR
     a1["Ring rules<br/>v0.0.1"]:::v1
     a2["Admission and refusals<br/>v0.0.2"]:::v2
-    a3["Placement and reservation<br/>v0.0.2"]:::v2
+    a3["Placement on one omniNode<br/>v0.0.2"]:::v2
     a4["Permits<br/>v0.0.2"]:::v2
+    a7["Check of the omniManager's choice<br/>v0.0.2"]:::v2
     a5["Records and recovery<br/>v0.0.2"]:::v2
     a6["Urgency, limits, data location<br/>v0.3"]:::w3
+    a8["Own rules for who may submit a job<br/>before v0.1.0"]:::v8
   end
   subgraph B["Ways in"]
     direction LR
@@ -81,7 +87,8 @@ flowchart TB
     direction LR
     c1["Stand-in launchers<br/>v0.0.2"]:::v2
     c2["Real launcher<br/>v0.0.4"]:::v4
-    c3["Machine-side program<br/>v0.0.4"]:::v4
+    c3["omniManager on each omniNode:<br/>picks the omniWorker, applies the safety limits<br/>v0.0.4"]:::v4
+    c8["Owner joins and removes an omniNode<br/>before v0.1.0"]:::v8
     c4["One-job runner<br/>v0.0.5"]:::v5
     c5["Windows machines<br/>v0.0.8"]:::v8
     c6["Virtual machine per job<br/>v0.1.0"]:::v9
@@ -91,13 +98,19 @@ flowchart TB
     direction LR
     d1["Fixed command<br/>v0.0.2"]:::v2
     d2["Jobs that need keys<br/>v0.0.7"]:::v7
-    d3["Agent work<br/>v0.4"]:::w3
+    d5["Own key store<br/>before v0.1.0"]:::v8
+    d3["Lists of agents, harnesses and models<br/>v0.4"]:::w3
+    d6["Harnesses: openBot, safeBot, dangerBot,<br/>Claude Code, Codex, Qwen Code<br/>v0.4"]:::w3
+    d7["Results page, picking in steps<br/>v0.5"]:::w5
+    d8["omniWorkers: coder, reviewer, tester,<br/>several copies on a node<br/>v0.6"]:::w5
+    d9["What a copy learned<br/>later, maybe only with a factory"]:::w10
     d4["Other kinds of factory<br/>v0.8"]:::w7
   end
   subgraph E["Installing and running"]
     direction LR
     e1["Installer, upgrade, rollback<br/>v0.0.3"]:::v3
     e2["Container image<br/>v0.0.3"]:::v3
+    e5["Own list of agent IDs and records<br/>before v0.1.0"]:::v8
     e3["Operator views, backup, standby<br/>v0.9"]:::w9
     e4["Frozen formats<br/>v1.0"]:::w10
   end
@@ -129,7 +142,7 @@ flowchart TB
   classDef w9 fill:#1E5230,stroke:#0e2616,color:#ffffff
   classDef w10 fill:#164025,stroke:#0a1d11,color:#ffffff
   classDef proposed stroke-dasharray:5 4,stroke-width:2px
-  class a6,b5,c2,c3,c7,d3,d4,e2,e3,e4,f3,f4,f5,f7 proposed
+  class a6,a7,a8,b5,c2,c3,c7,c8,d3,d4,d5,d6,d7,d8,d9,e2,e3,e4,e5,f3,f4,f5,f7 proposed
 ```
 
 ## CI keeps GitHub Actions
