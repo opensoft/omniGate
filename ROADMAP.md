@@ -44,7 +44,7 @@ Each box is one part of omniGate. The color shows the version in which it arrive
 earliest, then yellow, then green, and the darkest green is the latest. A dashed border means
 that the part or its version is proposed and not agreed yet.
 
-The four boxes marked "before v0.1.0" are the built-in services of the stage
+The four boxes at v0.0.8 are the built-in services of the stage
 [Works on its own](#works-on-its-own).
 
 | Version | Stage |
@@ -56,8 +56,8 @@ The four boxes marked "before v0.1.0" are the built-in services of the stage
 | v0.0.5 | 5. GitHub, one repository |
 | v0.0.6 | 6. Private repositories |
 | v0.0.7 | 7. Harder jobs: keys |
-| v0.0.8 | 7. Harder jobs: Windows |
-| Before v0.1.0 | Works on its own. Proposed: after the key jobs. Its number is not agreed. |
+| v0.0.8 | [Works on its own](#works-on-its-own) |
+| v0.0.9 | 7. Harder jobs: Windows |
 | v0.1.0 | 8. Public repositories |
 | v0.2 | codeXfactory starts to build omniGate |
 | v0.3 to v1.0 | Proposed only. Stages A to E of [agents, harnesses and models](#agents-harnesses-and-models) are proposed for v0.4 to v0.6. |
@@ -73,7 +73,7 @@ flowchart TB
     a7["Check of the omniManager's choice<br/>v0.0.2"]:::v2
     a5["Records and recovery<br/>v0.0.2"]:::v2
     a6["Urgency, limits, data location<br/>v0.3"]:::w3
-    a8["Own rules for who may submit a job<br/>before v0.1.0"]:::v8
+    a8["Own rules for who may submit a job<br/>v0.0.8"]:::v8
   end
   subgraph B["Ways in"]
     direction LR
@@ -88,9 +88,9 @@ flowchart TB
     c1["Stand-in launchers<br/>v0.0.2"]:::v2
     c2["Real launcher<br/>v0.0.4"]:::v4
     c3["omniManager on each omniNode:<br/>picks the omniWorker, applies the safety limits<br/>v0.0.4"]:::v4
-    c8["Owner joins and removes an omniNode<br/>before v0.1.0"]:::v8
+    c8["Owner joins and removes an omniNode<br/>v0.0.8"]:::v8
     c4["One-job runner<br/>v0.0.5"]:::v5
-    c5["Windows machines<br/>v0.0.8"]:::v8
+    c5["Windows machines<br/>v0.0.9"]:::v8b
     c6["Virtual machine per job<br/>v0.1.0"]:::v9
     c7["Stronger isolation, governed hosts<br/>v0.5 to v0.6"]:::w5
   end
@@ -98,7 +98,7 @@ flowchart TB
     direction LR
     d1["Fixed command<br/>v0.0.2"]:::v2
     d2["Jobs that need keys<br/>v0.0.7"]:::v7
-    d5["Own key store<br/>before v0.1.0"]:::v8
+    d5["Own key store<br/>v0.0.8"]:::v8
     d3["Lists of agents, harnesses and models<br/>v0.4"]:::w3
     d6["Harnesses: openBot, safeBot, dangerBot,<br/>Claude Code, Codex, Qwen Code<br/>v0.4"]:::w3
     d7["Results page, picking in steps<br/>v0.5"]:::w5
@@ -110,7 +110,7 @@ flowchart TB
     direction LR
     e1["Installer, upgrade, rollback<br/>v0.0.3"]:::v3
     e2["Container image<br/>v0.0.3"]:::v3
-    e5["Own list of agent IDs and records<br/>before v0.1.0"]:::v8
+    e5["Own list of agent IDs and records<br/>v0.0.8"]:::v8
     e3["Operator views, backup, standby<br/>v0.9"]:::w9
     e4["Frozen formats<br/>v1.0"]:::w10
   end
@@ -134,6 +134,7 @@ flowchart TB
   classDef v6 fill:#C6DB63,stroke:#56651f,color:#1f1f1f
   classDef v7 fill:#A6D36B,stroke:#456323,color:#1f1f1f
   classDef v8 fill:#84C870,stroke:#335f27,color:#1f1f1f
+  classDef v8b fill:#73C271,stroke:#2b5d2a,color:#1f1f1f
   classDef v9 fill:#62BB72,stroke:#235a2e,color:#1f1f1f
   classDef w2 fill:#3F9A5A,stroke:#1c4a2a,color:#ffffff
   classDef w3 fill:#378950,stroke:#1a4226,color:#ffffff
@@ -142,7 +143,7 @@ flowchart TB
   classDef w9 fill:#1E5230,stroke:#0e2616,color:#ffffff
   classDef w10 fill:#164025,stroke:#0a1d11,color:#ffffff
   classDef proposed stroke-dasharray:5 4,stroke-width:2px
-  class a6,a7,a8,b5,c2,c3,c7,c8,d3,d4,d5,d6,d7,d8,d9,e2,e3,e4,e5,f3,f4,f5,f7 proposed
+  class a6,a7,b5,c2,c3,c7,d3,d4,d6,d7,d8,d9,e2,e3,e4,f3,f4,f5,f7 proposed
 ```
 
 ## CI keeps GitHub Actions
@@ -283,5 +284,6 @@ store. A job outside the rule is refused, and a removed machine gets no more job
 
 When a factory is attached, its services replace these four through settings.
 
-Proposed position: after the key jobs of stage 7 and before stage 8, so that it is done before
-the first outside customer tries the product. Until then, stages 4 to 7 use a factory's services.
+It is version v0.0.8: after the key jobs of stage 7 and before the Windows jobs, so that it is
+done before the first outside customer tries the product. Until then, stages 4 to 7 use a
+factory's services.
