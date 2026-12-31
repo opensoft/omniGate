@@ -21,7 +21,7 @@ leg_role: spec
 source_repository: opensoft/omniGate-spec
 submodule_path: "spec"
 
-commit: "49ac2f6a19a1c75932df9c70443dc0aa9a905c61"
+commit: "626f2146fc654d79ba9b79f4f7d6c52ec88b0bb8"
 revision_kind: commit
 
 digest_algorithm: sha256
@@ -36,7 +36,7 @@ digest_algorithm: sha256
 # <oid>`, so a leg's own pin moving is drift too.
 digest_definition: sorted-ls-tree-r-v1
 digests:
-  tree_sha256: "85939abfa83e12b95d0089a5d6d703fc4704dac6a81c6fc611bfcf64202151a9"
+  tree_sha256: "77eb064a4d6671e89694c38b3e5b7d16822afc2c505beb8b2e602d35f974a715"
 
 verify_pin: scripts/validate-pins.py
 resync_runbook: "README.md#the-lockstep-invariant"
