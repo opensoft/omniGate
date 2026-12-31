@@ -41,7 +41,7 @@ It is done when these pass:
 
 ### Where the work stands
 
-As of December 30, 2026:
+As of December 31, 2026:
 
 | Stage | State |
 | --- | --- |
@@ -52,12 +52,17 @@ As of December 30, 2026:
 Still open for stage 2:
 
 - The code scanner fails the merged code on five security points. The
-  [review record](https://github.com/opensoft/omniGate-spec/blob/main/openspec/changes/add-standalone-service/review/code-review.md)
+  [review record](https://github.com/opensoft/omniGate-spec/blob/main/openspec/changes/archive/2026-12-30-add-standalone-service/review/code-review.md)
   explains each one as no fault.
-- Three reviewers read the code. Nobody but the author has read the last ten corrections.
+- Three reviewers read the code, and a fourth read the last ten corrections. Nine of them hold.
+  One fault is confirmed and not fixed: after a recovery, the service asks the approval service
+  which approval a job has. When that question is refused for any reason, the service takes it
+  that the job has none. An approval that lost work has used can then start the job again. The
+  rule is that a further attempt needs proof or a new approval.
 - The same record lists seven questions for the owner before any real use.
-- The tests of the service are not offered to openXfactory yet, as a first draft of the service
-  cases on the shared minimum test list.
+- The tests of the service are offered to openXfactory in a
+  [draft](https://github.com/opensoft/openXfactory/pull/1427), as a first draft of the service
+  cases on the shared minimum test list. They are not accepted yet.
 
 ## Parts by version
 
