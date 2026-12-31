@@ -45,6 +45,7 @@ As of December 31, 2026:
 
 | Stage | State |
 | --- | --- |
+| 0. Agree | Partly done. The rules for [omniGate's place in the Foundry](https://github.com/opensoft/openXfactory/pull/1414) are ratified and merged. The rules for [omniGate-Install](https://github.com/opensoft/openXfactory/pull/1417) are still a draft. Every repository exists. |
 | 1. Ring rules | Merged in [omniGate-code](https://github.com/opensoft/omniGate-code/pull/1). Its release, 0.0.1, is prepared in a [draft](https://github.com/opensoft/omniGate-code/pull/4) and not cut yet. |
 | 2. MVP | Merged in [omniGate-code](https://github.com/opensoft/omniGate-code/pull/3) and recorded in [omniGate](https://github.com/opensoft/omniGate/pull/9). The tests above pass, and so do the checks on GitHub that run them. It is a milestone and not a numbered release. |
 | 3 to 8 | Not started |
